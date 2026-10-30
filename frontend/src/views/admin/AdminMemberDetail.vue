@@ -62,10 +62,15 @@
           <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Total Shares</p>
           <p class="text-lg font-black text-slate-800">₦{{ formatMoney(total_shares) }}</p>
         </div>
-<!--        <div class="bg-white p-6 rounded-[2rem] border border-slate-100 shadow-sm">-->
-<!--          <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Grand Total</p>-->
-<!--          <p class="text-lg font-black text-emerald-600">₦{{ formatMoney(total_balance) }}</p>-->
-<!--        </div>-->
+        <div class="bg-white p-6 rounded-[2rem] border border-slate-100 shadow-sm relative overflow-hidden group">
+          <p class="text-[10px] font-bold text-rose-400 uppercase tracking-widest mb-1">Outstanding Fines</p>
+          <div class="flex items-center justify-between">
+            <p class="text-lg font-black text-rose-600">₦{{ formatMoney(user?.outstanding_fines || 0) }}</p>
+            <button v-if="user?.outstanding_fines > 0" @click="handleWaiveAllFines" :disabled="waivingFines" class="p-2 bg-rose-50 text-rose-600 rounded-xl text-[8px] font-black uppercase tracking-widest active:scale-90 transition-all disabled:opacity-50">
+              {{ waivingFines ? '...' : 'Waive' }}
+            </button>
+          </div>
+        </div>
         <div class="col-span-2 bg-rose-50 p-6 rounded-[2rem] border border-rose-100/50 shadow-sm">
           <p class="text-[10px] font-bold text-rose-400 uppercase tracking-widest mb-1">Outstanding Loans</p>
           <p class="text-lg font-black text-rose-600">₦{{ formatMoney(outstanding_loans) }}</p>
@@ -291,6 +296,7 @@ const total_shares = ref(0)
 const total_balance = ref(0)
 const outstanding_loans = ref(0)
 const loading = ref(true)
+const waivingFines = ref(false)
 const adminSettings = ref({
   display_admin_charge_in_wallet: true
 })
@@ -365,6 +371,29 @@ const handleUpdateProfile = async () => {
     alert(msg, 'Error')
   } finally {
     updatingProfile.value = false
+  }
+}
+
+const handleWaiveAllFines = async () => {
+  const isConfirmed = await confirm(
+    `Are you sure you want to waive ALL outstanding fines (₦${formatMoney(user.value?.outstanding_fines || 0)}) for this member?`,
+    {
+      title: 'Waive All Fines',
+      confirmText: 'Yes, Waive All'
+    }
+  )
+
+  if (!isConfirmed) return
+
+  waivingFines.value = true
+  try {
+    await axios.post(`/api/admin/members/${route.params.id}/waive-all-fines`)
+    await alert('All fines waived successfully.', 'Success')
+    fetchData()
+  } catch (e) {
+    alert(e.response?.data?.message || 'Failed to waive all fines.', 'Error')
+  } finally {
+    waivingFines.value = false
   }
 }
 

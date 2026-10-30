@@ -57,6 +57,26 @@
         </template>
       </div>
 
+      <!-- Fines Awareness Card -->
+      <div v-if="user?.outstanding_fines > 0" class="bg-rose-50 p-6 rounded-[2.5rem] border border-rose-100 flex items-center justify-between">
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 bg-rose-100 text-rose-600 rounded-2xl flex items-center justify-center text-2xl">
+            <span class="i-mdi-alert-circle"></span>
+          </div>
+          <div>
+            <p class="text-[10px] font-black text-rose-400 uppercase tracking-widest">Outstanding Fines</p>
+            <p class="text-lg font-black text-rose-600">₦{{ formatMoney(user.outstanding_fines) }}</p>
+          </div>
+        </div>
+        <button 
+          @click="handleWaiveAllFines" 
+          :disabled="waivingFines"
+          class="px-6 py-3 bg-white text-rose-600 rounded-2xl text-[10px] font-black uppercase tracking-widest shadow-sm active:scale-95 transition-all disabled:opacity-50"
+        >
+          {{ waivingFines ? '...' : 'Waive All' }}
+        </button>
+      </div>
+
       <!-- Quick Actions for Admin -->
       <div v-if="adminSettings.admin_member_funding_enabled || adminSettings.admin_allocation_enabled" class="grid grid-cols-2 gap-4">
         <button 
@@ -435,6 +455,7 @@ const allocations = ref([{ scheme_id: null, amount: 0 }])
 const transactions = ref([])
 const pagination = ref({ current_page: 1, next_page_url: null })
 const submitting = ref(false)
+const waivingFines = ref(false)
 const notes = ref('')
 
 const hasSharesAndSavings = computed(() => {
@@ -586,6 +607,29 @@ const editTransaction = (tx) => {
     description: tx.meta?.notes || tx.meta?.description || tx.description || ''
   }
   showEditModal.value = true
+}
+
+const handleWaiveAllFines = async () => {
+  const isConfirmed = await confirm(
+    `Are you sure you want to waive ALL outstanding fines (₦${formatMoney(user.value?.outstanding_fines || 0)}) for this member?`,
+    {
+      title: 'Waive All Fines',
+      confirmText: 'Yes, Waive All'
+    }
+  )
+
+  if (!isConfirmed) return
+
+  waivingFines.value = true
+  try {
+    await axios.post(`/api/admin/members/${route.params.id}/waive-all-fines`)
+    await alert('All fines waived successfully.', 'Success')
+    fetchData()
+  } catch (e) {
+    alert(e.response?.data?.message || 'Failed to waive all fines.', 'Error')
+  } finally {
+    waivingFines.value = false
+  }
 }
 
 const confirmDeleteTransaction = async (tx) => {

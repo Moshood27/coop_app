@@ -411,6 +411,7 @@ class AttendanceService
     {
         DB::transaction(function () use ($user) {
             $lockedUser = User::where('id', $user->id)->lockForUpdate()->first();
+            $amountWaived = (float) $lockedUser->outstanding_fines;
 
             $lockedUser->update(['outstanding_fines' => 0]);
 
@@ -426,6 +427,19 @@ class AttendanceService
                 ->update([
                     'lateness_fine_paid' => true,
                 ]);
+
+            if ($amountWaived > 0) {
+                activity('shariah_audit')
+                    ->performedOn($lockedUser)
+                    ->causedBy(auth()->user())
+                    ->withProperties([
+                        'amount' => $amountWaived,
+                        'user_id' => $user->id,
+                        'member_name' => $user->full_name,
+                        'type' => 'all_fines_waived',
+                    ])
+                    ->log("Waived all outstanding fines totaling ₦" . number_format($amountWaived, 2) . " for " . $user->full_name);
+            }
         });
     }
 

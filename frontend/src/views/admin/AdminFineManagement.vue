@@ -29,7 +29,7 @@
         <p class="text-3xl font-black">₦{{ formatMoney(user?.outstanding_fines || 0) }}</p>
         
         <button 
-          v-if="fines.length > 0"
+          v-if="fines.length > 0 || user?.outstanding_fines > 0"
           @click="waiveAllFines" 
           :disabled="processing"
           class="mt-6 px-6 py-3 bg-white/20 hover:bg-white/30 rounded-2xl text-[10px] font-black uppercase tracking-widest transition-all disabled:opacity-50"
