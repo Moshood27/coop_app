@@ -5,6 +5,9 @@ namespace App\Filament\Pages;
 use App\Services\AccountingReportService;
 use Filament\Pages\Page;
 use Symfony\Component\HttpFoundation\StreamedResponse;
+use Maatwebsite\Excel\Facades\Excel;
+use App\Exports\SchemeBranchReportExport;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class SchemeBranchReport extends Page
 {
@@ -67,10 +70,11 @@ class SchemeBranchReport extends Page
     public function exportCsv(): StreamedResponse
     {
         $data = $this->report;
+        $filename = 'scheme-branch-report-' . now()->format('Y-m-d') . '.csv';
         $headers = [
             'Content-Type' => 'text/csv',
             'Cache-Control' => 'no-store, no-cache',
-            'Content-Disposition' => 'attachment; filename="scheme-branch-report.csv"',
+            'Content-Disposition' => 'attachment; filename="' . $filename . '"',
         ];
 
         return response()->streamDownload(function () use ($data) {
@@ -128,6 +132,23 @@ class SchemeBranchReport extends Page
             }
 
             fclose($out);
-        }, 'scheme-branch-report.csv', $headers);
+        }, $filename, $headers);
+    }
+
+    public function exportExcel()
+    {
+        $filename = 'scheme-branch-report-' . now()->format('Y-m-d') . '.xlsx';
+        return Excel::download(new SchemeBranchReportExport($this->report), $filename);
+    }
+
+    public function exportPdf()
+    {
+        $filename = 'scheme-branch-report-' . now()->format('Y-m-d') . '.pdf';
+        $pdf = Pdf::loadView('pdfs.scheme-branch-report', $this->report)
+            ->setPaper('a4', 'landscape');
+
+        return response()->streamDownload(function () use ($pdf) {
+            echo $pdf->stream();
+        }, $filename);
     }
 }

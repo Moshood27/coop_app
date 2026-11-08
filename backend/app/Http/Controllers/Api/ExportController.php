@@ -12,6 +12,8 @@ use App\Services\AccountingReportService;
 use App\Models\Scheme;
 use App\Services\PassbookService;
 use App\Services\ZakatService;
+use App\Exports\UserSchemeReportExport;
+use Maatwebsite\Excel\Facades\Excel;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
@@ -568,6 +570,43 @@ class ExportController extends Controller
         } catch (\Throwable $e) {
             \Log::error('downloadLoanAnalysis error', ['exception' => $e->getMessage(), 'user_id' => $user->id]);
             return response()->json(['message' => 'Unable to generate Loan Analysis PDF at the moment.'], 422);
+        }
+    }
+
+    public function downloadAllSchemesReport(Request $request)
+    {
+        $user = $request->user();
+        if (!$user) {
+            return response()->json(['message' => 'Unauthenticated.'], 401);
+        }
+
+        // Restrict to staff/admin only
+        if (!$user->isStaff()) {
+            return response()->json(['message' => 'Unauthorized. Only admins can generate this report.'], 403);
+        }
+
+        try {
+            $from = $request->query('from');
+            $to = $request->query('to');
+            $format = strtolower((string) $request->query('format', 'pdf'));
+
+            /** @var AccountingReportService $svc */
+            $svc = app(AccountingReportService::class);
+            $reportData = $svc->buildUserSchemeReport($user, $from, $to);
+
+            $filename = 'Personal_Scheme_Report_' . $user->membership_number . '_' . now()->format('Ymd');
+
+            if ($format === 'excel' || $format === 'xlsx') {
+                return Excel::download(new UserSchemeReportExport($reportData), $filename . '.xlsx');
+            }
+
+            $pdf = Pdf::setOptions(['isHtml5ParserEnabled' => true, 'isRemoteEnabled' => true])
+                ->loadView('pdfs.user-scheme-report', $reportData);
+
+            return $pdf->download($this->sanitizeFilename($filename . '.pdf'));
+        } catch (\Throwable $e) {
+            \Log::error('downloadAllSchemesReport error', ['exception' => $e->getMessage(), 'user_id' => $user->id]);
+            return response()->json(['message' => 'Unable to generate report at the moment.'], 422);
         }
     }
 

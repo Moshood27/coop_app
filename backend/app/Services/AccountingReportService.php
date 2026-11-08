@@ -1647,6 +1647,62 @@ class AccountingReportService
     }
 
     /**
+     * Build User-level report across all schemes.
+     */
+    public function buildUserSchemeReport(User $user, ?string $from = null, ?string $to = null): array
+    {
+        $fromDate = $from ? Carbon::parse($from)->startOfDay() : null;
+        $toDate = $to ? Carbon::parse($to)->endOfDay() : null;
+
+        $periodSchemeIds = \App\Models\Contribution::where('user_id', $user->id)
+            ->whereIn('status', ['success', 'paid', 'completed'])
+            ->when($fromDate, fn($q) => $q->where('created_at', '>=', $fromDate))
+            ->when($toDate, fn($q) => $q->where('created_at', '<=', $toDate))
+            ->distinct()
+            ->pluck('scheme_id');
+
+        $schemes = \App\Models\Scheme::where('active', true)
+            ->orWhereIn('id', $periodSchemeIds)
+            ->get();
+
+        $contributions = \App\Models\Contribution::where('user_id', $user->id)
+            ->whereIn('status', ['success', 'paid', 'completed'])
+            ->when($fromDate, fn($q) => $q->where('created_at', '>=', $fromDate))
+            ->when($toDate, fn($q) => $q->where('created_at', '<=', $toDate))
+            ->with('scheme')
+            ->orderBy('created_at', 'asc')
+            ->get();
+
+        $schemeSummary = [];
+        $totalAll = 0;
+
+        foreach ($schemes as $s) {
+            $sum = $contributions->where('scheme_id', $s->id)->sum('amount');
+            if ($sum > 0 || $s->active) {
+                $schemeSummary[] = [
+                    'scheme_id' => $s->id,
+                    'scheme_name' => $s->name,
+                    'amount' => (float)$sum,
+                ];
+                $totalAll += (float)$sum;
+            }
+        }
+
+        return [
+            'user' => [
+                'name' => $user->full_name,
+                'membership_number' => $user->membership_number,
+                'branch' => optional($user->branch)->name,
+            ],
+            'from' => $from,
+            'to' => $to,
+            'schemes' => $schemeSummary,
+            'total_all' => $totalAll,
+            'contributions' => $contributions,
+        ];
+    }
+
+    /**
      * Build Administrative Charge (Sitting/Meeting Fees) Report by Branch.
      * Shows collected vs outstanding payments for each member.
      */

@@ -103,6 +103,7 @@
         </div>
         <p class="text-[12px] text-slate-500">Export your transaction history for the last 6 months. Ideal for proof of funds and business records.</p>
       </section>
+
     </div>
 
     <AppBottomNav />

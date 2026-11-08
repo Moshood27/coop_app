@@ -26,7 +26,9 @@
             <div class="flex gap-2 ml-auto">
                 <x-filament::button wire:click="refreshReport" color="gray" icon="heroicon-m-arrow-path">Refresh</x-filament::button>
                 <x-filament::button color="gray" icon="heroicon-m-printer" onclick="window.print()">Print</x-filament::button>
-                <x-filament::button color="primary" icon="heroicon-m-arrow-down-tray" wire:click="exportCsv">Export CSV</x-filament::button>
+                <x-filament::button color="success" icon="heroicon-m-arrow-down-tray" wire:click="exportExcel">Excel</x-filament::button>
+                <x-filament::button color="danger" icon="heroicon-m-arrow-down-tray" wire:click="exportPdf">PDF</x-filament::button>
+                <x-filament::button color="primary" icon="heroicon-m-arrow-down-tray" wire:click="exportCsv">CSV</x-filament::button>
             </div>
         </div>
 

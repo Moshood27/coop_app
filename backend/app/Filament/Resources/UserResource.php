@@ -1671,6 +1671,42 @@ class UserResource extends Resource
                             ->success()
                             ->send();
                     }),
+                Action::make('personalSchemeReport')
+                    ->label('Personal Scheme Report')
+                    ->icon('heroicon-o-document-chart-bar')
+                    ->color('info')
+                    ->form([
+                        Forms\Components\DatePicker::make('from_date')
+                            ->label('From Date')
+                            ->default(now()->startOfYear()),
+                        Forms\Components\DatePicker::make('to_date')
+                            ->label('To Date')
+                            ->default(now()),
+                        Forms\Components\Select::make('format')
+                            ->label('Format')
+                            ->options([
+                                'pdf' => 'PDF (.pdf)',
+                                'xlsx' => 'Excel (.xlsx)',
+                            ])
+                            ->default('xlsx')
+                            ->required(),
+                    ])
+                    ->action(function (User $record, array $data) {
+                        $svc = app(\App\Services\AccountingReportService::class);
+                        $reportData = $svc->buildUserSchemeReport($record, $data['from_date'], $data['to_date']);
+                        $filename = 'personal-scheme-report-' . $record->membership_number . '-' . now()->format('Y-m-d');
+
+                        if ($data['format'] === 'pdf') {
+                            $pdf = Pdf::loadView('pdfs.user-scheme-report', $reportData)
+                                ->setPaper('a4', 'landscape');
+                            return response()->streamDownload(fn () => print($pdf->output()), $filename . '.pdf');
+                        }
+
+                        return \Maatwebsite\Excel\Facades\Excel::download(
+                            new \App\Exports\UserSchemeReportExport($reportData),
+                            $filename . '.xlsx'
+                        );
+                    }),
             ])
             ->bulkActions([
                 Tables\Actions\BulkActionGroup::make([
