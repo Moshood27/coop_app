@@ -186,6 +186,13 @@
             <span class="text-xs font-black text-slate-700 uppercase tracking-wider">Accounting Ops</span>
           </button>
 
+          <button @click="$router.push('/admin/reports')" class="bg-white p-6 rounded-[2.5rem] shadow-sm border border-slate-100 flex flex-col items-center gap-3 active:scale-95 transition-all">
+            <div class="w-14 h-14 bg-blue-50 text-blue-600 rounded-3xl flex items-center justify-center text-2xl shadow-inner">
+              <span class="i-mdi-file-chart"></span>
+            </div>
+            <span class="text-xs font-black text-slate-700 uppercase tracking-wider">Reports & Exports</span>
+          </button>
+
           <button @click="openFilament('')" class="bg-slate-800 p-6 rounded-[2.5rem] shadow-xl flex flex-col items-center gap-3 active:scale-95 transition-all">
             <div class="w-14 h-14 bg-white/10 text-white rounded-3xl flex items-center justify-center text-2xl shadow-inner">
               <span class="i-mdi-monitor-dashboard"></span>

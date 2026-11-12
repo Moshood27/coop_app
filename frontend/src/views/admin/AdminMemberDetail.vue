@@ -137,6 +137,17 @@
             <span class="ml-auto i-mdi-chevron-right text-slate-300"></span>
           </button>
 
+          <button @click="showReportModal = true" class="w-full bg-indigo-50 p-5 rounded-[2rem] border border-indigo-100 shadow-sm flex items-center gap-4 active:scale-[0.98] transition-all text-left group">
+            <div class="w-12 h-12 bg-white text-indigo-600 rounded-2xl flex items-center justify-center text-2xl shadow-sm group-hover:bg-indigo-600 group-hover:text-white transition-colors">
+              <span class="i-mdi-file-chart"></span>
+            </div>
+            <div>
+              <p class="text-sm font-black text-slate-800">Personal Scheme Report</p>
+              <p class="text-[10px] text-indigo-700 font-bold uppercase tracking-wider">Generate PDF or Excel Report</p>
+            </div>
+            <span class="ml-auto i-mdi-chevron-right text-indigo-300"></span>
+          </button>
+
           <button @click="showLoanModal = true" class="w-full bg-emerald-600 p-5 rounded-[2rem] border border-emerald-500 shadow-lg shadow-emerald-100 flex items-center gap-4 active:scale-[0.98] transition-all text-left text-white">
             <div class="w-12 h-12 bg-white/20 text-white rounded-2xl flex items-center justify-center text-2xl">
               <span class="i-mdi-plus-circle"></span>
@@ -276,6 +287,50 @@
         </div>
       </div>
     </transition>
+
+    <!-- Personal Scheme Report Modal -->
+    <transition name="fade">
+      <div v-if="showReportModal" class="fixed inset-0 z-[100] flex items-end sm:items-center justify-center p-4 sm:p-6 pb-[calc(2rem+env(safe-area-inset-bottom))]">
+        <div class="absolute inset-0 bg-black/40" @click="showReportModal = false"></div>
+        <div class="relative w-full sm:max-w-md bg-white rounded-[2.5rem] shadow-2xl border border-slate-100 overflow-hidden">
+          <div class="p-6 border-b border-slate-50 flex items-center justify-between">
+            <h3 class="text-lg font-black text-slate-800 tracking-tight">Generate Scheme Report</h3>
+            <button @click="showReportModal = false" class="w-8 h-8 bg-slate-50 rounded-xl flex items-center justify-center text-slate-400">✕</button>
+          </div>
+          <div class="p-6 space-y-4">
+            <p class="text-xs text-slate-500 font-medium">Select date range and format for the personal scheme report for <span class="text-slate-900 font-bold">{{ user?.full_name }}</span>.</p>
+            
+            <div class="grid grid-cols-2 gap-4">
+              <div class="space-y-1">
+                <label class="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-4">From Date</label>
+                <input v-model="reportDates.from" type="date" class="w-full px-5 py-3 bg-slate-50 rounded-2xl text-sm font-bold outline-none focus:ring-2 focus:ring-indigo-500" />
+              </div>
+              <div class="space-y-1">
+                <label class="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-4">To Date</label>
+                <input v-model="reportDates.to" type="date" class="w-full px-5 py-3 bg-slate-50 rounded-2xl text-sm font-bold outline-none focus:ring-2 focus:ring-indigo-500" />
+              </div>
+            </div>
+
+            <div class="space-y-1">
+              <label class="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-4">Report Format</label>
+              <select v-model="reportDates.format" class="w-full px-5 py-3 bg-slate-50 rounded-2xl text-sm font-bold outline-none focus:ring-2 focus:ring-indigo-500 appearance-none">
+                <option value="xlsx">Excel (.xlsx)</option>
+                <option value="pdf">PDF (.pdf)</option>
+              </select>
+            </div>
+          </div>
+          <div class="p-6 border-t border-slate-50 flex gap-3">
+            <button 
+              @click="handleDownloadMemberReport"
+              class="flex-1 bg-indigo-600 py-4 rounded-2xl text-sm font-black text-white uppercase tracking-widest shadow-lg shadow-indigo-100 active:scale-[0.98] transition-all flex items-center justify-center gap-2"
+            >
+              <span class="i-mdi-download text-lg"></span>
+              Download Report
+            </button>
+          </div>
+        </div>
+      </div>
+    </transition>
   </div>
 </template>
 
@@ -314,6 +369,27 @@ const loanForm = ref({
 const showEditModal = ref(false)
 const updatingProfile = ref(false)
 const branches = ref([])
+
+const showReportModal = ref(false)
+const reportDates = ref({
+  from: new Date(new Date().getFullYear(), 0, 1).toISOString().split('T')[0],
+  to: new Date().toISOString().split('T')[0],
+  format: 'xlsx'
+})
+
+const handleDownloadMemberReport = () => {
+  const token = localStorage.getItem('admin_token')
+  const baseUrl = axios.defaults.baseURL || ''
+  const params = new URLSearchParams({
+    user_id: route.params.id,
+    from: reportDates.value.from,
+    to: reportDates.value.to,
+    format: reportDates.value.format,
+    token: token
+  })
+  window.open(`${baseUrl}/api/download-all-schemes-report?${params.toString()}`, '_blank')
+  showReportModal.value = false
+}
 const editForm = ref({
   surname: '',
   name: '',

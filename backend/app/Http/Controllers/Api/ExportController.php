@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Models\Branch;
 use App\Models\Contribution;
 use App\Models\QardHasan;
 use App\Models\QardHasanRepayment;
@@ -10,9 +11,12 @@ use App\Models\StoreOrder;
 use App\Models\WalletTransaction;
 use App\Services\AccountingReportService;
 use App\Models\Scheme;
+use App\Models\User;
 use App\Services\PassbookService;
 use App\Services\ZakatService;
 use App\Exports\UserSchemeReportExport;
+use App\Exports\ContributionReportExport;
+use App\Exports\WalletTransactionReportExport;
 use Maatwebsite\Excel\Facades\Excel;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
@@ -590,23 +594,120 @@ class ExportController extends Controller
             $to = $request->query('to');
             $format = strtolower((string) $request->query('format', 'pdf'));
 
+            // Support specific user_id if provided (for admin generating report for member)
+            $targetUser = $user;
+            if ($request->has('user_id')) {
+                $targetUser = User::findOrFail($request->query('user_id'));
+            }
+
             /** @var AccountingReportService $svc */
             $svc = app(AccountingReportService::class);
-            $reportData = $svc->buildUserSchemeReport($user, $from, $to);
+            $reportData = $svc->buildUserSchemeReport($targetUser, $from, $to);
 
-            $filename = 'Personal_Scheme_Report_' . $user->membership_number . '_' . now()->format('Ymd');
+            $filename = 'Personal_Scheme_Report_' . $targetUser->membership_number . '_' . now()->format('Ymd');
 
             if ($format === 'excel' || $format === 'xlsx') {
                 return Excel::download(new UserSchemeReportExport($reportData), $filename . '.xlsx');
             }
 
             $pdf = Pdf::setOptions(['isHtml5ParserEnabled' => true, 'isRemoteEnabled' => true])
-                ->loadView('pdfs.user-scheme-report', $reportData);
+                ->loadView('pdfs.user-scheme-report', $reportData)
+                ->setPaper('a4', 'landscape');
 
             return $pdf->download($this->sanitizeFilename($filename . '.pdf'));
         } catch (\Throwable $e) {
             \Log::error('downloadAllSchemesReport error', ['exception' => $e->getMessage(), 'user_id' => $user->id]);
             return response()->json(['message' => 'Unable to generate report at the moment.'], 422);
+        }
+    }
+
+    public function downloadContributionsReport(Request $request)
+    {
+        $user = $request->user();
+        if (!$user || !$user->isStaff()) {
+            return response()->json(['message' => 'Unauthorized.'], 403);
+        }
+
+        try {
+            $data = $request->all();
+
+            // Branch Manager restriction
+            if ($user->hasRole('Branch Manager')) {
+                $data['branch_id'] = $user->branch_id;
+            }
+
+            $filename = 'contributions-report-' . now()->format('Y-m-d');
+            $format = strtolower((string) $request->query('format', 'xlsx'));
+
+            if ($format === 'pdf') {
+                $export = new ContributionReportExport($data);
+                $reportData = $export->collection();
+                $totalAmount = $reportData->sum('amount');
+
+                $schemeName = 'All';
+                if (!empty($data['scheme_id'])) {
+                    $schemeName = Scheme::find($data['scheme_id'])?->name ?? 'Unknown';
+                } elseif (!empty($data['purpose'])) {
+                    $schemeName = $data['purpose'] === 'passbook' ? 'Passbook Schemes' : 'Loan Repayments';
+                }
+
+                $pdf = Pdf::setOptions(['isHtml5ParserEnabled' => true, 'isRemoteEnabled' => true])
+                    ->loadView('pdfs.contributions_report', [
+                        'reportData' => $reportData,
+                        'filters' => $data,
+                        'totalAmount' => $totalAmount,
+                        'schemeName' => $schemeName,
+                        'branch' => isset($data['branch_id']) ? Branch::find($data['branch_id'])?->name : 'All Branches',
+                        'generatedBy' => $user->full_name,
+                    ])->setPaper('a4', 'landscape');
+
+                return $pdf->download($this->sanitizeFilename($filename . '.pdf'));
+            }
+
+            return Excel::download(new ContributionReportExport($data), $filename . '.xlsx');
+        } catch (\Throwable $e) {
+            \Log::error('downloadContributionsReport error', ['exception' => $e->getMessage()]);
+            return response()->json(['message' => 'Unable to generate report: ' . $e->getMessage()], 422);
+        }
+    }
+
+    public function downloadWalletTransactionsReport(Request $request)
+    {
+        $user = $request->user();
+        if (!$user || !$user->isStaff()) {
+            return response()->json(['message' => 'Unauthorized.'], 403);
+        }
+
+        try {
+            $data = $request->all();
+
+            // Branch Manager restriction
+            if ($user->hasRole('Branch Manager')) {
+                $data['branch_id'] = $user->branch_id;
+            }
+
+            $filename = 'wallet-transactions-report-' . now()->format('Y-m-d');
+            $format = strtolower((string) $request->query('format', 'xlsx'));
+
+            if ($format === 'pdf') {
+                $export = new WalletTransactionReportExport($data);
+                $reportData = $export->collection();
+
+                $pdf = Pdf::setOptions(['isHtml5ParserEnabled' => true, 'isRemoteEnabled' => true])
+                    ->loadView('pdfs.wallet_transactions_report', [
+                        'transactions' => $reportData,
+                        'filters' => $data,
+                        'branch' => isset($data['branch_id']) ? Branch::find($data['branch_id'])?->name : 'All Branches',
+                        'generatedBy' => $user->full_name,
+                    ])->setPaper('a4', 'landscape');
+
+                return $pdf->download($this->sanitizeFilename($filename . '.pdf'));
+            }
+
+            return Excel::download(new WalletTransactionReportExport($data), $filename . '.xlsx');
+        } catch (\Throwable $e) {
+            \Log::error('downloadWalletTransactionsReport error', ['exception' => $e->getMessage()]);
+            return response()->json(['message' => 'Unable to generate report: ' . $e->getMessage()], 422);
         }
     }
 

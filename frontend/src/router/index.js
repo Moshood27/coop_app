@@ -80,6 +80,7 @@ const AdminBankReconciliation = () => import('../views/admin/AdminBankReconcilia
 const AdminFixedAssets = () => import('../views/admin/AdminFixedAssets.vue')
 const AdminBranchTrialBalance = () => import('../views/admin/AdminBranchTrialBalance.vue')
 const AdminAccountingOps = () => import('../views/admin/AdminAccountingOps.vue')
+const AdminReports = () => import('../views/admin/AdminReports.vue')
 
 const routes = [
   { path: '/', name: 'landing', component: Landing, meta: { guest: true, skipOnboarding: true } },
@@ -176,6 +177,7 @@ const routes = [
   { path: '/admin/accounting/fixed-assets', name: 'admin.accounting.assets', component: AdminFixedAssets, meta: { requiresAdmin: true } },
   { path: '/admin/accounting/branch-trial-balance', name: 'admin.accounting.branch_tb', component: AdminBranchTrialBalance, meta: { requiresAdmin: true } },
   { path: '/admin/accounting/ops', name: 'admin.accounting.ops', component: AdminAccountingOps, meta: { requiresAdmin: true } },
+  { path: '/admin/reports', name: 'admin.reports', component: AdminReports, meta: { requiresAdmin: true } },
   { path: '/admin', redirect: '/admin/portal' },
 ]
 

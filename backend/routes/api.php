@@ -554,6 +554,10 @@ Route::middleware(['auth:sanctum', 'inactivity', 'admin'])->prefix('admin')->gro
         Route::get('/audit-trail', [AdminReportsController::class, 'auditTrail']);
         Route::get('/user-growth', [AdminReportsController::class, 'userGrowth']);
         Route::get('/system-health', [AdminReportsController::class, 'systemHealth']);
+
+        // New Excel/PDF Exports for Vue Admin Portal
+        Route::get('/export-contributions', [ExportController::class, 'downloadContributionsReport']);
+        Route::get('/export-wallet-transactions', [ExportController::class, 'downloadWalletTransactionsReport']);
     });
 });
 
@@ -634,3 +638,9 @@ Route::middleware(['auth:sanctum', 'inactivity', 'admin'])->prefix('admin/produc
     Route::post('/{id}/approve', [AdminProductController::class, 'approve']);
     Route::post('/{id}/reject', [AdminProductController::class, 'reject']);
 });
+
+// Explicit broadcasting routes registration for SPA/Mobile (Sanctum tokens)
+// This will be accessible at /api/broadcasting/auth
+\Illuminate\Support\Facades\Broadcast::routes([
+    'middleware' => ['api', 'auth:sanctum'],
+]);

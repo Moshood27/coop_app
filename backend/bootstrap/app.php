@@ -28,6 +28,7 @@ return Application::configure(basePath: dirname(__DIR__))
         // Exclude Paystack webhook and broadcasting auth from CSRF verification
         $middleware->validateCsrfTokens(except: [
             'api/webhooks/paystack',
+            'api/broadcasting/auth',
             'broadcasting/auth',
         ]);
 

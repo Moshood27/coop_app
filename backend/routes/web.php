@@ -136,10 +136,8 @@ Route::middleware(['auth'])->prefix('admin')->group(function () {
     Route::get('/templates/migration-transactions.xlsx', [TemplateDownloadController::class, 'migrationTransactions'])->name('admin.templates.migration-transactions');
 });
 
-// Explicit broadcasting routes registration to resolve 404s on broadcasting/auth
-// Use Sanctum personal access tokens for SPA/mobile and API requests.
-// We intentionally avoid relying on the session (web) guard here to prevent
-// 403s when no session cookie is present and only a Bearer token is used.
+// Explicit broadcasting routes registration for Filament admin (Web session).
+// Note: We use the default /broadcasting/auth path for compatibility with standard Echo setups.
 \Illuminate\Support\Facades\Broadcast::routes([
-    'middleware' => ['auth:sanctum'],
+    'middleware' => ['web', 'auth'],
 ]);
