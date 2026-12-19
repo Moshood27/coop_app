@@ -84,7 +84,6 @@ const AdminReports = () => import('../views/admin/AdminReports.vue')
 
 const routes = [
   { path: '/', name: 'landing', component: Landing, meta: { guest: true, skipOnboarding: true } },
-  { path: '/onboarding', name: 'onboarding', component: () => import('../views/Onboarding.vue'), meta: { guest: true, skipOnboarding: true } },
   { path: '/login', name: 'login', component: Login, meta: { guest: true } },
   { path: '/forgot', name: 'forgot', component: () => import('../views/ForgotPassword.vue'), meta: { guest: true, skipOnboarding: true } },
   { path: '/register', name: 'register', component: () => import('../views/MemberRegister.vue'), meta: { guest: true, skipOnboarding: true } },
@@ -225,18 +224,6 @@ router.beforeEach(async (to) => {
   const adminToken = localStorage.getItem('admin_token')
   const isAdmin = localStorage.getItem('is_admin') === 'true'
   const appStatusStore = useAppStatusStore()
-
-  // 0. Onboarding gate for first-time users (skip for admin and explicit skips)
-  try {
-    const hasSeen = localStorage.getItem('has_seen_onboarding') === 'true'
-    const isAdminRoute = to.path?.startsWith('/admin')
-    const isOnboarding = to.name === 'onboarding'
-    const skip = !!to.meta?.skipOnboarding
-    const isAuthed = !!localStorage.getItem('token')
-    if (!hasSeen && !isAdminRoute && !isOnboarding && !skip && !isAuthed && appStatusStore.onboardingSwiperEnabled) {
-      return { name: 'onboarding', query: { redirect: to.fullPath } }
-    }
-  } catch (_) {}
 
   if (to.meta.requiresAuth && !token) {
     return { name: 'login', query: { redirect: to.fullPath } }

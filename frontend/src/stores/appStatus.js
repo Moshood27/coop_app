@@ -27,7 +27,7 @@ export const useAppStatusStore = defineStore('appStatus', {
     adminAttendanceSmartSearchEnabled: true,
     adminAttendanceStatsEnabled: true,
     openingBalanceVerificationEnabled: true,
-    onboardingSwiperEnabled: true,
+    onboardingSwiperEnabled: false,
     onboardingSwiperSlides: [],
     isPinVerified: false,
     paymentGateways: {
@@ -69,8 +69,6 @@ export const useAppStatusStore = defineStore('appStatus', {
       this.adminAttendanceSmartSearchEnabled = status.admin_attendance_smart_search_enabled ?? true
       this.adminAttendanceStatsEnabled = status.admin_attendance_stats_enabled ?? true
       this.openingBalanceVerificationEnabled = status.opening_balance_verification_enabled ?? true
-      this.onboardingSwiperEnabled = status.onboarding_swiper_enabled ?? true
-      this.onboardingSwiperSlides = status.onboarding_swiper_slides ?? []
       if (status.paymentGateways) {
         this.paymentGateways = status.paymentGateways
       }
