@@ -178,10 +178,7 @@ const reports = ref({
 
 const fetchBranches = async () => {
   try {
-    const token = localStorage.getItem('admin_token')
-    const { data } = await axios.get('/api/branches', {
-      headers: { Authorization: `Bearer ${token}` }
-    })
+    const { data } = await axios.get('/api/branches')
     branches.value = data
   } catch (e) {
     console.error('Failed to fetch branches', e)
@@ -190,10 +187,7 @@ const fetchBranches = async () => {
 
 const fetchSchemes = async () => {
   try {
-    const token = localStorage.getItem('admin_token')
-    const { data } = await axios.get('/api/schemes', {
-      headers: { Authorization: `Bearer ${token}` }
-    })
+    const { data } = await axios.get('/api/schemes')
     schemes.value = data
   } catch (e) {
     console.error('Failed to fetch schemes', e)
@@ -201,7 +195,7 @@ const fetchSchemes = async () => {
 }
 
 const downloadReport = (type, format) => {
-  const token = localStorage.getItem('admin_token')
+  const token = localStorage.getItem('admin_token') || localStorage.getItem('token')
   const baseUrl = axios.defaults.baseURL || ''
   const params = new URLSearchParams()
   
@@ -212,7 +206,9 @@ const downloadReport = (type, format) => {
     }
   }
   params.append('format', format)
-  params.append('token', token)
+  if (token) {
+    params.append('token', token)
+  }
   
   const endpoint = type === 'contributions' 
     ? '/api/admin/reports/export-contributions' 

@@ -378,15 +378,17 @@ const reportDates = ref({
 })
 
 const handleDownloadMemberReport = () => {
-  const token = localStorage.getItem('admin_token')
+  const token = localStorage.getItem('admin_token') || localStorage.getItem('token')
   const baseUrl = axios.defaults.baseURL || ''
   const params = new URLSearchParams({
     user_id: route.params.id,
     from: reportDates.value.from,
     to: reportDates.value.to,
-    format: reportDates.value.format,
-    token: token
+    format: reportDates.value.format
   })
+  if (token) {
+    params.append('token', token)
+  }
   window.open(`${baseUrl}/api/download-all-schemes-report?${params.toString()}`, '_blank')
   showReportModal.value = false
 }

@@ -23,13 +23,14 @@ class QueryTokenToBearer
         if ($request->filled('token')) {
             $token = $request->query('token');
 
-            $request->headers->set('Authorization', 'Bearer ' . $token);
-            // Also set it in server params for some auth guards that look there
-            $request->server->set('HTTP_AUTHORIZATION', 'Bearer ' . $token);
+            if ($token && $token !== 'null' && $token !== 'undefined') {
+                $request->headers->set('Authorization', 'Bearer ' . $token);
+                // Also set it in server params for some auth guards that look there
+                $request->server->set('HTTP_AUTHORIZATION', 'Bearer ' . $token);
+            }
 
             // Ensure the request is treated as an AJAX/API request to avoid redirects
             $request->headers->set('Accept', 'application/json');
-            $request->headers->set('X-Requested-With', 'XMLHttpRequest');
         }
 
         return $next($request);

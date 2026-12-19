@@ -461,7 +461,11 @@ const getReceiptDownloadUrl = () => {
   const id = props.transaction.id
   const token = localStorage.getItem('token') || localStorage.getItem('admin_token')
   const baseUrl = axios.defaults.baseURL || ''
-  return `${baseUrl}/api/wallet/transactions/${id}/receipt?token=${encodeURIComponent(token)}`
+  let url = `${baseUrl}/api/wallet/transactions/${id}/receipt`
+  if (token) {
+    url += (url.includes('?') ? '&' : '?') + `token=${encodeURIComponent(token)}`
+  }
+  return url
 }
 
 const generateReceiptImage = async () => {
