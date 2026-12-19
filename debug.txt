@@ -1,0 +1,1 @@
+<template>  <div class="min-h-screen overflow-x-hidden bg-slate-50">    <AppHeader :user="dashboardData" :showSettings="true" />    <div class="max-w-5xl mx-auto px-4 pb-32">      <!-- Global System A
