@@ -27,8 +27,6 @@ export const useAppStatusStore = defineStore('appStatus', {
     adminAttendanceSmartSearchEnabled: true,
     adminAttendanceStatsEnabled: true,
     openingBalanceVerificationEnabled: true,
-    onboardingSwiperEnabled: false,
-    onboardingSwiperSlides: [],
     isPinVerified: false,
     paymentGateways: {
       paystack: true,
