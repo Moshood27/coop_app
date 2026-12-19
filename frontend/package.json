@@ -32,7 +32,6 @@
     "@capacitor/push-notifications": "^6.0.5",
     "@capacitor/splash-screen": "^6.0.4",
     "@capgo/capacitor-native-biometric": "^6.0.4",
-    "@rolldown/binding-win32-x64-msvc": "file:rolldown-binding-win32-x64-msvc-1.1.4.tgz",
     "@tailwindcss/postcss": "^4.2.1",
     "apexcharts": "^5.10.4",
     "axios": "^1.13.6",
