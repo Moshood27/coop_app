@@ -83,6 +83,15 @@
                   <span class="text-sm font-black text-slate-700">{{ sourceLabel }}</span>
                 </div>
                 
+                <div v-if="memberInfo?.name" class="flex justify-between items-center">
+                  <span class="text-sm font-bold text-slate-400 uppercase tracking-widest">Member</span>
+                  <span class="text-sm font-black text-slate-700">{{ memberInfo.name }}</span>
+                </div>
+                <div v-if="memberInfo?.arm" class="flex justify-between items-center">
+                  <span class="text-sm font-bold text-slate-400 uppercase tracking-widest">Arm / Branch</span>
+                  <span class="text-sm font-black text-slate-700">{{ memberInfo.arm }}</span>
+                </div>
+
                 <div v-if="transaction.meta?.to_name || transaction.meta?.to_membership" class="flex justify-between items-center">
                   <span class="text-sm font-bold text-slate-400 uppercase tracking-widest">Recipient</span>
                   <span class="text-sm font-black text-slate-700">{{ transaction.meta.to_name || transaction.meta.to_membership }}</span>
@@ -152,6 +161,15 @@
             <div class="flex justify-between items-center">
               <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Channel / Source</span>
               <span class="text-xs font-black text-slate-700">{{ sourceLabel }}</span>
+            </div>
+
+            <div v-if="memberInfo?.name" class="flex justify-between items-center">
+              <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Member</span>
+              <span class="text-xs font-black text-slate-700">{{ memberInfo.name }}</span>
+            </div>
+            <div v-if="memberInfo?.arm" class="flex justify-between items-center">
+              <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Arm / Branch</span>
+              <span class="text-xs font-black text-slate-700">{{ memberInfo.arm }}</span>
             </div>
 
             <!-- Amount Breakdown if maintenance charge exists (matches PDF) -->
@@ -263,6 +281,10 @@ const props = defineProps({
   transaction: {
     type: Object,
     default: () => ({})
+  },
+  member: {
+    type: Object,
+    default: null
   }
 })
 
@@ -322,6 +344,15 @@ const copy = (text) => {
 
 // Helpers for PDF-parity details
 const meta = computed(() => props.transaction?.meta || {})
+
+const memberInfo = computed(() => {
+  const m = props.member || props.transaction?.user
+  if (!m) return null
+  return {
+    name: m.full_name || m.name || m.userName,
+    arm: (typeof m.branch === 'object' ? m.branch?.name : m.branch) || m.branch_name || m.arm
+  }
+})
 
 const sourceLabel = computed(() => {
   const src = String(props.transaction?.source || '')

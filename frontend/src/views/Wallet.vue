@@ -804,6 +804,7 @@
       <TransactionDetailModal
         :isOpen="showTxModal"
         :transaction="selectedTx"
+        :member="wallet.user"
         @close="showTxModal = false"
         @download="downloadReceipt"
       />

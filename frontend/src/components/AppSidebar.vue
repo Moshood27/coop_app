@@ -3,7 +3,7 @@
     <div class="p-6">
       <div class="flex items-center gap-3 mb-8">
         <img src="/images/attaqwa-favicon.svg" alt="Logo" class="w-8 h-8 rounded-xl" />
-        <h1 class="text-xl font-black text-emerald-800 tracking-tight">Cooperative</h1>
+        <h1 class="text-xl font-black text-emerald-800 tracking-tight">ATTAQWA</h1>
       </div>
 
       <nav class="space-y-1">

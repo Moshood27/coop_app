@@ -86,6 +86,7 @@
     <TransactionDetailModal
       :isOpen="showTxModal"
       :transaction="selectedTx"
+      :member="dashboardData"
       @close="showTxModal = false"
       @download="downloadReceipt"
       @copy="(text) => showNotice('success', 'Copied', 'Reference copied to clipboard')"

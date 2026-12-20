@@ -100,6 +100,7 @@ class WalletController extends Controller
     public function getWallet(Request $request)
     {
         $user = $request->user();
+        $user->loadMissing('branch');
         $recent = $user->walletTransactions()->latest()->limit(10)->get();
 
         // Calculate running balance for these 10 transactions
@@ -126,6 +127,10 @@ class WalletController extends Controller
         $specialSavingsAvailable = max(0, (float)($user->special_savings_balance ?? 0) - (float)$pendingSpecialSavings);
 
         return response()->json([
+            'user' => [
+                'full_name' => $user->full_name,
+                'branch' => $user->branch,
+            ],
             'balance' => (float) $user->balance,
             'gold_balance' => (float) ($user->gold_balance ?? 0),
             'special_savings_balance' => (float) ($user->special_savings_balance ?? 0),

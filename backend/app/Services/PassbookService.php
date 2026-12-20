@@ -21,9 +21,9 @@ class PassbookService
             ->with('scheme')
             ->where(function($query) use ($startDate, $endDate) {
                 $query->whereBetween('paid_at', [$startDate, $endDate])
-                      ->orWhere(function($q) use ($startDate, $endDate) {
-                          $q->whereNull('paid_at')->whereBetween('created_at', [$startDate, $endDate]);
-                      });
+                    ->orWhere(function($q) use ($startDate, $endDate) {
+                        $q->whereNull('paid_at')->whereBetween('created_at', [$startDate, $endDate]);
+                    });
             })
             ->where('status', 'success')
             ->orderByRaw('COALESCE(paid_at, created_at)')
@@ -32,9 +32,9 @@ class PassbookService
         $bfContributions = $user->contributions()
             ->where(function($query) use ($startDate) {
                 $query->where('paid_at', '<', $startDate)
-                      ->orWhere(function($q) use ($startDate) {
-                          $q->whereNull('paid_at')->where('created_at', '<', $startDate);
-                      });
+                    ->orWhere(function($q) use ($startDate) {
+                        $q->whereNull('paid_at')->where('created_at', '<', $startDate);
+                    });
             })
             ->where('status', 'success')
             ->cursor();
@@ -64,7 +64,10 @@ class PassbookService
 
         foreach ($bfContributions as $con) {
             $amount = (float) $con->amount;
-            if ($con->qard_hasan_id) {
+            $schemeName = $con->scheme?->name;
+            $isCoreScheme = in_array($schemeName, ['Savings', 'Ordinary Savings', 'Shares', 'Share Capital']);
+
+            if ($con->qard_hasan_id && !$isCoreScheme) {
                 $loanBfTotals[$con->qard_hasan_id] = ($loanBfTotals[$con->qard_hasan_id] ?? 0) + $amount;
             } elseif ($loanRepaymentScheme && $con->scheme_id == $loanRepaymentScheme->id) {
                 $unlinkedLoanBf += $amount;
@@ -81,7 +84,10 @@ class PassbookService
             $mIdx = $monthMap[$key] ?? null;
 
             if ($mIdx) {
-                if ($con->qard_hasan_id) {
+                $schemeName = $con->scheme?->name;
+                $isCoreScheme = in_array($schemeName, ['Savings', 'Ordinary Savings', 'Shares', 'Share Capital']);
+
+                if ($con->qard_hasan_id && !$isCoreScheme) {
                     if (!isset($loanYearTotals[$con->qard_hasan_id])) {
                         $loanYearTotals[$con->qard_hasan_id] = array_fill(1, 12, 0);
                     }

@@ -184,6 +184,7 @@
     <TransactionDetailModal
       :isOpen="showTxModal"
       :transaction="selectedTx"
+      :member="user"
       @close="showTxModal = false"
       @download="downloadReceipt"
     />
@@ -274,6 +275,7 @@ watch(() => appStatusStore.paymentGateways?.primary, (newVal) => {
 const walletBalance = ref(0)
 const adminChargeBalance = ref(0)
 const refreshingBalance = ref(false)
+const user = ref(null)
 const netBalance = computed(() => {
   if (!appStatusStore.features['display-admin-charge-in-wallet']) return walletBalance.value
   return walletBalance.value - adminChargeBalance.value
@@ -474,6 +476,7 @@ const loadWallet = async () => {
     walletBalance.value = data.balance || 0
     adminChargeBalance.value = data.admin_charge_balance || 0
     specialSavingsBalance.value = data.special_savings_balance || 0
+    user.value = data.user
   } catch (_) {
   } finally {
     refreshingBalance.value = false

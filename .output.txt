@@ -1,0 +1,249 @@
+Refresh index: 100% (52008/52008), done.
+ M .gitignore
+ M backend/app/Http/Controllers/Api/WalletController.php
+ M backend/app/Services/PassbookService.php
+ M backend/public/storage_bad
+ D backend/storage/app/firebase-auth.json:Zone.Identifier
+ D frontend/dist/assets/AdminAccountingOps-nKuifwpw.js
+ D frontend/dist/assets/AdminBankReconciliation-K4rP-Upf.js
+ D frontend/dist/assets/AdminBranchTrialBalance-Cx5tTn6w.js
+ D frontend/dist/assets/AdminDashboard-CSmFWHPH.js
+ D frontend/dist/assets/AdminFineManagement-CWFRHwT4.js
+ D frontend/dist/assets/AdminFixedAssets-D_gCyMPo.js
+ D frontend/dist/assets/AdminForgotPassword-D9UddCbX.js
+ D frontend/dist/assets/AdminImports-B6n8zRNI.js
+ D frontend/dist/assets/AdminJuniorCooperative-DM5Tpjlc.js
+ D frontend/dist/assets/AdminLoanManagement-DxMniC3x.js
+ D frontend/dist/assets/AdminLogin-G7Gyzyvn.js
+ D frontend/dist/assets/AdminMemberDetail-BoiYBXMr.js
+ D frontend/dist/assets/AdminMemberList-BtOUWZx5.js
+ D frontend/dist/assets/AdminPassbookManagement-EZI88IGx.js
+ D frontend/dist/assets/AdminProducts-DeJtHRJ-.js
+ D frontend/dist/assets/AdminRegister-C_jix3W2.js
+ D frontend/dist/assets/AdminReports-nEqh9vGu.js
+ D frontend/dist/assets/AdminTakaful-QTezd65z.js
+ D frontend/dist/assets/AdminVTU-C2RLmJnF.js
+ D frontend/dist/assets/AdminVendors-DpVh8R15.js
+ D frontend/dist/assets/AdminWalletManagement-DrpEQADb.js
+ D frontend/dist/assets/Agm-ZlgHALZU.js
+ D frontend/dist/assets/AgmSession-bzz9qkgR.js
+ D frontend/dist/assets/Attendance-CMuFxUu-.js
+ D frontend/dist/assets/ChatRooms-nsxLp-Xn.js
+ D frontend/dist/assets/DigitalID-DSA3tSEB.js
+ D frontend/dist/assets/ForgotPassword-CBNtTz7D.js
+ D frontend/dist/assets/Goals-DhdUL_q3.js
+ D frontend/dist/assets/GoldSavings-SGnJ_tJz.js
+ D frontend/dist/assets/JuniorCooperative-ekXRnd0C.js
+ D frontend/dist/assets/Landing-rDfD3Wj7.js
+ D frontend/dist/assets/LoanAnalysis-CyXGpjLE.js
+ D frontend/dist/assets/Loans-CpL131Xl.js
+ D frontend/dist/assets/Login-C4jIXrxB.js
+ D frontend/dist/assets/MaintenanceMode-CeDbml1O.js
+ D frontend/dist/assets/MakePayment-DzPVKxva.js
+ D frontend/dist/assets/MemberRegister-BcGJJa1f.js
+ D frontend/dist/assets/MembershipDetails-FzS6tEr5.js
+ D frontend/dist/assets/MerchantPay-C3Pv5E8W.js
+ D frontend/dist/assets/MerchantReceive-COlbqoLc.js
+ D frontend/dist/assets/OrderReceipt-BQW1GOiu.js
+ D frontend/dist/assets/Passbook-B62w5LOY.js
+ D frontend/dist/assets/PaymentCallback-BkqACw8s.js
+ D frontend/dist/assets/PinLock-zO7pEikm.js
+ D frontend/dist/assets/Policy-CE13QPb4.js
+ D frontend/dist/assets/Privacy-CjZB8JPy.js
+ D frontend/dist/assets/Profile-DxnkD0XX.js
+ D frontend/dist/assets/Project-hrPziVKj.js
+ D frontend/dist/assets/ProjectProposalDetail-D5Eb9s2E.js
+ D frontend/dist/assets/ProjectProposals-Cr082oOZ.js
+ D frontend/dist/assets/Projects-B3TFhy21.js
+ D frontend/dist/assets/QardHasan-CQccap45.js
+ D frontend/dist/assets/Reports-B6VRkQL4.js
+ D frontend/dist/assets/Sadaqah-CPX6URY0.js
+ D frontend/dist/assets/SadaqahDetail-RR7qAyvX.js
+ D frontend/dist/assets/SadaqahHistory-qhlK-zye.js
+ D frontend/dist/assets/SavingsGroupCreate-DR8MH4sk.js
+ D frontend/dist/assets/SavingsGroupDetail-CXjMbwtH.js
+ D frontend/dist/assets/SavingsGroups-DVnUMraB.js
+ D frontend/dist/assets/SearchableSelect-DIw80hpX.js
+ D frontend/dist/assets/Settings-BV6CZpYK.js
+ D frontend/dist/assets/ShariaBoard-CX8E154A.js
+ D frontend/dist/assets/Store-3bO22iih.js
+ D frontend/dist/assets/StoreOrders-DPpty8Tm.js
+ D frontend/dist/assets/TahkimHistory-Sjw4Q_2D.js
+ D frontend/dist/assets/Takaful-CD3Hjb2j.js
+ D frontend/dist/assets/Transparency-DezwdLp8.js
+ D frontend/dist/assets/UpdateRequired-Ckt09xPJ.js
+ D frontend/dist/assets/VTU-CFA_zKsW.js
+ D frontend/dist/assets/VTUHistory-DnPchrel.js
+ D frontend/dist/assets/VendorApply-D9NCdAnw.js
+ D frontend/dist/assets/VendorDashboard-ChctQCBF.js
+ D frontend/dist/assets/VendorProducts-Jz8J9SXr.js
+ D frontend/dist/assets/VendorSettlements-Bs1iHAQi.js
+ D frontend/dist/assets/Wallet-CJWp2qUA.js
+ D frontend/dist/assets/WalletCallback-BymB0f8C.js
+ D frontend/dist/assets/Wasiyyah-Cz4ZHRif.js
+ D frontend/dist/assets/WebQrScanner-CwbRj5jC.js
+ D frontend/dist/assets/biometric-C535wKCD.js
+ D frontend/dist/assets/esm-BK7ZysID.js
+ D frontend/dist/assets/esm-GeaQLhsQ.js
+ D frontend/dist/assets/index-CK44yHQ4.js
+ D frontend/dist/assets/style-DwMtBXua.css
+ D frontend/dist/assets/web-BLHGNtSZ.js
+ D frontend/dist/assets/web-BpferOMk.js
+ D frontend/dist/assets/web-BwOH0zEE.js
+ D frontend/dist/assets/web-BzXnr-xe.js
+ D frontend/dist/assets/web-CLsVs2w_.js
+ D frontend/dist/assets/web-D093gSR2.js
+ D frontend/dist/assets/web-RVTEp4PE.js
+ D frontend/dist/assets/web-iEz23fr_.js
+ D frontend/dist/assets/web-zTJ9P5ox.js
+ M frontend/dist/index.html
+ M frontend/node_modules_backup/.bin/baseline-browser-mapping
+ M frontend/node_modules_backup/.bin/browserslist
+ M frontend/node_modules_backup/.bin/cap
+ M frontend/node_modules_backup/.bin/capacitor
+ M frontend/node_modules_backup/.bin/nanoid
+ M frontend/node_modules_backup/.bin/qrcode
+ M frontend/node_modules_backup/.bin/update-browserslist-db
+ M frontend/src/components/AppSidebar.vue
+ M frontend/src/components/dashboard/TransactionDetailModal.vue
+ M frontend/src/views/Dashboard.vue
+ M frontend/src/views/MakePayment.vue
+ M frontend/src/views/Wallet.vue
+ M node_modules_old_junk/.bin/JSONStream
+ M node_modules_old_junk/.bin/acorn
+ M node_modules_old_junk/.bin/cap
+ M node_modules_old_junk/.bin/capacitor
+ M node_modules_old_junk/.bin/capacitor-assets
+ M node_modules_old_junk/.bin/conventional-changelog-writer
+ M node_modules_old_junk/.bin/conventional-commits-parser
+ M node_modules_old_junk/.bin/get-pkg-repo
+ M node_modules_old_junk/.bin/git-raw-commits
+ M node_modules_old_junk/.bin/git-semver-tags
+ M node_modules_old_junk/.bin/gradle-to-js
+ M node_modules_old_junk/.bin/handlebars
+ M node_modules_old_junk/.bin/he
+ M node_modules_old_junk/.bin/is-docker
+ M node_modules_old_junk/.bin/mkdirp
+ M node_modules_old_junk/.bin/native-run
+ M node_modules_old_junk/.bin/node-which
+ M node_modules_old_junk/.bin/prebuild-install
+ M node_modules_old_junk/.bin/prettier
+ M node_modules_old_junk/.bin/rc
+ M node_modules_old_junk/.bin/replace
+ M node_modules_old_junk/.bin/resolve
+ M node_modules_old_junk/.bin/rimraf
+ M node_modules_old_junk/.bin/search
+ M node_modules_old_junk/.bin/semver
+ M node_modules_old_junk/.bin/tree-kill
+ M node_modules_old_junk/.bin/ts-node
+ M node_modules_old_junk/.bin/ts-node-cwd
+ M node_modules_old_junk/.bin/ts-node-esm
+ M node_modules_old_junk/.bin/ts-node-script
+ M node_modules_old_junk/.bin/ts-node-transpile-only
+ M node_modules_old_junk/.bin/ts-script
+ M node_modules_old_junk/.bin/tsc
+ M node_modules_old_junk/.bin/tsserver
+ M node_modules_old_junk/.bin/uglifyjs
+ M node_modules_old_junk/.bin/uuid
+ M node_modules_old_junk/.bin/xml-js
+ D repro_issue.php
+?? .output.txt
+?? backend/backend/
+?? backend/check_user_data.php
+?? backend/reproduce_passbook_issue.php
+?? "backend/storage/app/firebase-auth.json\357\200\272Zone.Identifier"
+?? "coop_at-taqwa.sql\357\200\272Zone.Identifier"
+?? "coop_attaqwa (3).sql\357\200\272Zone.Identifier"
+?? debug_user_issue.php
+?? frontend/dist/assets/AdminAccountingOps-CKeFCPGg.js
+?? frontend/dist/assets/AdminBankReconciliation-CKiEteup.js
+?? frontend/dist/assets/AdminBranchTrialBalance-B3x7VHiZ.js
+?? frontend/dist/assets/AdminDashboard-12rxPR0p.js
+?? frontend/dist/assets/AdminFineManagement-_LLvuJJM.js
+?? frontend/dist/assets/AdminFixedAssets-CDtkLjfN.js
+?? frontend/dist/assets/AdminForgotPassword-81-IUq70.js
+?? frontend/dist/assets/AdminImports-CjE_QRm_.js
+?? frontend/dist/assets/AdminJuniorCooperative-B1dQNA1Y.js
+?? frontend/dist/assets/AdminLoanManagement-BHA962Uw.js
+?? frontend/dist/assets/AdminLogin-Bxje8wZb.js
+?? frontend/dist/assets/AdminMemberDetail-DVMl9D7S.js
+?? frontend/dist/assets/AdminMemberList-DZcr-qzD.js
+?? frontend/dist/assets/AdminPassbookManagement-FkAmT5Vq.js
+?? frontend/dist/assets/AdminProducts-BoEtb7n6.js
+?? frontend/dist/assets/AdminRegister-Dl_ZOZ3c.js
+?? frontend/dist/assets/AdminReports-BIc9sFf4.js
+?? frontend/dist/assets/AdminTakaful-tHf1h2uM.js
+?? frontend/dist/assets/AdminVTU-C1Ym4gRb.js
+?? frontend/dist/assets/AdminVendors-nOfbREHt.js
+?? frontend/dist/assets/AdminWalletManagement-B7fgInTl.js
+?? frontend/dist/assets/Agm-BmnRsNdd.js
+?? frontend/dist/assets/AgmSession-DcFFEdTa.js
+?? frontend/dist/assets/Attendance-CQCQgvGR.js
+?? frontend/dist/assets/ChatRooms-CyqEXZnI.js
+?? frontend/dist/assets/DigitalID-Bt-8K4El.js
+?? frontend/dist/assets/ForgotPassword-CdDtCBOI.js
+?? frontend/dist/assets/Goals-BtRMcd92.js
+?? frontend/dist/assets/GoldSavings-C9R65mJl.js
+?? frontend/dist/assets/JuniorCooperative-DqWplOqL.js
+?? frontend/dist/assets/Landing-BkqVmtQY.js
+?? frontend/dist/assets/LoanAnalysis-OnYoT4W9.js
+?? frontend/dist/assets/Loans-D_QR4MOQ.js
+?? frontend/dist/assets/Login-COXBJ84s.js
+?? frontend/dist/assets/MaintenanceMode-GVKwRDmS.js
+?? frontend/dist/assets/MakePayment-C1sGMIAB.js
+?? frontend/dist/assets/MemberRegister-CQD3CSIu.js
+?? frontend/dist/assets/MembershipDetails-SIcIosVf.js
+?? frontend/dist/assets/MerchantPay-UHPW3kkL.js
+?? frontend/dist/assets/MerchantReceive-DRjd3pkP.js
+?? frontend/dist/assets/OrderReceipt-BCAUDmv3.js
+?? frontend/dist/assets/Passbook-V3sMIgdF.js
+?? frontend/dist/assets/PaymentCallback-ClekU2T9.js
+?? frontend/dist/assets/PinLock-CkXvvAgs.js
+?? frontend/dist/assets/Policy-C7QpJNnC.js
+?? frontend/dist/assets/Privacy-DnWefVTD.js
+?? frontend/dist/assets/Profile-Nk6-poLZ.js
+?? frontend/dist/assets/Project-4ciCJ1Tm.js
+?? frontend/dist/assets/ProjectProposalDetail-CEkYR3kM.js
+?? frontend/dist/assets/ProjectProposals-xcvwn5ax.js
+?? frontend/dist/assets/Projects-7QUo5bgb.js
+?? frontend/dist/assets/QardHasan-LI6HnWS3.js
+?? frontend/dist/assets/Reports-lAdH7kU_.js
+?? frontend/dist/assets/Sadaqah-BOZ1XnC_.js
+?? frontend/dist/assets/SadaqahDetail-Vrxag6au.js
+?? frontend/dist/assets/SadaqahHistory-BU7m0l6x.js
+?? frontend/dist/assets/SavingsGroupCreate-BgYIdI0p.js
+?? frontend/dist/assets/SavingsGroupDetail-CYExo0ZA.js
+?? frontend/dist/assets/SavingsGroups-_PLp5P0d.js
+?? frontend/dist/assets/SearchableSelect-BGNUXfZy.js
+?? frontend/dist/assets/Settings-DhyKRvOL.js
+?? frontend/dist/assets/ShariaBoard-CTLaF_nt.js
+?? frontend/dist/assets/Store-CZrJaY-Q.js
+?? frontend/dist/assets/StoreOrders-BD1aY0Hd.js
+?? frontend/dist/assets/TahkimHistory-CgH7Y6mA.js
+?? frontend/dist/assets/Takaful-BUHDW7TB.js
+?? frontend/dist/assets/Transparency-B1AprNud.js
+?? frontend/dist/assets/UpdateRequired-DH1h5WeK.js
+?? frontend/dist/assets/VTU-DoDQo338.js
+?? frontend/dist/assets/VTUHistory-DXoBQowl.js
+?? frontend/dist/assets/VendorApply-CzZ5IrpQ.js
+?? frontend/dist/assets/VendorDashboard-C_YFjKVi.js
+?? frontend/dist/assets/VendorProducts-Cy79Zpql.js
+?? frontend/dist/assets/VendorSettlements-6lbf0ek7.js
+?? frontend/dist/assets/Wallet-BA7AWwD3.js
+?? frontend/dist/assets/WalletCallback-BCdVT6Vk.js
+?? frontend/dist/assets/Wasiyyah-DONwmOOp.js
+?? frontend/dist/assets/WebQrScanner-BeT9xehx.js
+?? frontend/dist/assets/biometric-CVf36nch.js
+?? frontend/dist/assets/esm-BLjCfKL2.js
+?? frontend/dist/assets/esm-CClVW128.js
+?? frontend/dist/assets/index-C--sm2Mh.js
+?? frontend/dist/assets/style-CmgEgZNO.css
+?? frontend/dist/assets/web--6mC28mf.js
+?? frontend/dist/assets/web-B2oaAZiL.js
+?? frontend/dist/assets/web-Bkw6VWuc.js
+?? frontend/dist/assets/web-C6r1lQGj.js
+?? frontend/dist/assets/web-ChIb0L3V.js
+?? frontend/dist/assets/web-DapHun62.js
+?? frontend/dist/assets/web-DnxV8oCP.js
+?? frontend/dist/assets/web-VhYYMlHx.js
+?? frontend/dist/assets/web-ibhR7939.js
